@@ -6,7 +6,9 @@
 // each round hands the player 7 letter tiles, each with a point value, and a word only counts
 // when it is a real word and its letters add up to the round's exact target total. It has a
 // title screen with a how-to-play panel, 5 rounds, readable feedback on every guess, and a win
-// screen. Its 4 PNG/JPEG screenshots are in screenshots/ (the first by name is the cover).
+// screen. v2 (Dec 5): seeded fresh boards every game (one shared daily seed), a 1,834-word list,
+// a worked CAT = 5 example on the title screen, one hint per round, a first-try streak bonus,
+// tile animation and WebAudio blips. Its 4 PNG/JPEG screenshots are in screenshots/ (the first by name is the cover).
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:

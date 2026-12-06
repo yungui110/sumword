@@ -21,6 +21,20 @@ round to unlock the next one; finish all 5 rounds to win the game.
 - No timer, no network, no install: static files only, playable in desktop
   Chrome with keyboard and mouse.
 
+## What's new in v2 (Dec 5, for Round 2)
+
+- **Fresh boards every game:** rounds are dealt from a seed — one shared
+  daily seed, so everyone plays the same boards that day, and a brand-new
+  set on every replay. Every dealt round is checked to have at least two
+  winning words, so no round has a single forced answer.
+- **Bigger word list:** 794 → 1,834 common English words, so far fewer
+  real words get rejected as "not in the word list".
+- **The game explains itself faster:** the title screen shows a worked
+  example — CAT = 5 (C is 3, A is 1, T is 1) — instead of rules alone.
+- **Lighter feedback:** one hint per round (first letter of a winning
+  word), a +20 first-try bonus that streaks across rounds, tile animations
+  and small WebAudio blips on tiles and wins.
+
 ## Run it
 
 ```sh
