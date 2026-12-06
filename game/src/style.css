@@ -44,6 +44,15 @@ button.big { background: #1d3a2f; color: #ffe9a8; font-size: 21px; padding: 13px
 .tile-letter { font-size: 44px; font-weight: bold; line-height: 1; }
 .tile-value { font-size: 16px; color: #b3541e; margin-top: 4px; }
 .tile.used { opacity: 0.28; }
+.tile { transition: transform 0.12s ease, opacity 0.12s ease; }
+.tile:active { transform: scale(0.92); }
+.example {
+  display: inline-block; background: #fffdf7; border: 2px dashed #b3541e;
+  border-radius: 8px; font-size: 18px; padding: 10px 16px; margin: 4px 0 14px;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+.feedback.good { animation: pop 0.35s ease; }
+@keyframes pop { 0% { transform: scale(0.97); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
 .current { font-size: 26px; margin: 6px 0 12px; }
 .current-label { color: #6b6250; margin-right: 10px; }
 .word { font-weight: bold; letter-spacing: 6px; color: #1d3a2f; }

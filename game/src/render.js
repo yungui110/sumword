@@ -1,6 +1,5 @@
 // What the player sees: SUMWORD is drawn as plain DOM, so its letters,
 // target and feedback stay crisp and readable in a screenshot at any size.
-import { ROUNDS } from './rounds.js';
 import { currentRound, currentWord } from './state.js';
 import { wordValue } from './values.js';
 
@@ -35,6 +34,9 @@ function titleScreen(root, state, on) {
   wrap.append(el('p', 'tagline', 'The word game where every word must add up.'));
   const twist = el('p', 'twist', 'TWIST: a word only counts if its letters add up to the exact target total.');
   wrap.append(twist);
+  const example = el('p', 'example', 'Example: CAT = 5 — C is 3, A is 1, T is 1. If the target is 5, CAT wins the round.');
+  wrap.append(example);
+  wrap.append(el('p', 'foot', 'Every game deals fresh boards — today’s boards are the same for everyone, and Play again deals a brand-new set.'));
   wrap.append(howToPlay());
   const start = el('button', 'big', 'Start playing — 5 rounds');
   start.addEventListener('click', on.start);
@@ -49,8 +51,8 @@ function playScreen(root, state, on) {
   const wrap = el('div', 'screen play');
 
   const top = el('div', 'topbar');
-  top.append(el('span', '', `Round ${state.roundIndex + 1} of ${ROUNDS.length}`));
-  top.append(el('span', 'score', `Score: ${state.score}`));
+  top.append(el('span', '', `Round ${state.roundIndex + 1} of ${state.rounds.length}`));
+  top.append(el('span', 'score', `Score: ${state.score}${state.streak > 0 ? ` · 🔥 streak ${state.streak}` : ''}`));
   wrap.append(top);
 
   const target = el('div', 'target');
@@ -88,6 +90,10 @@ function playScreen(root, state, on) {
   const clear = el('button', '', 'Clear  (Esc)');
   clear.addEventListener('click', on.clear);
   buttons.append(clear);
+  const hintBtn = el('button', '', state.hintUsed ? 'Hint used' : 'Hint 💡');
+  hintBtn.disabled = state.hintUsed || state.roundDone;
+  hintBtn.addEventListener('click', on.hint);
+  buttons.append(hintBtn);
   const help = el('button', '', state.showHelp ? 'Hide how to play' : 'How to play');
   help.addEventListener('click', on.help);
   buttons.append(help);
